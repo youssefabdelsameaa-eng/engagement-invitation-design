@@ -5,7 +5,7 @@ import './App.css';
 const event = {
   namesEn: 'Youssef & Razan',
   namesAr: 'يوسف و رزان',
-  dateTime: '2026-12-18T19:00:00+02:00',
+  dateTime: '2026-12-18T18:00:00+02:00',
   venueEn: 'The Garden Venue', venueAr: 'ذا جاردن فينيو',
   addressEn: 'Family Park area, New Cairo, near Al Rehab Gate 20',
   addressAr: 'منطقة فاميلي بارك، القاهرة الجديدة، بالقرب من بوابة ٢٠ بالرحاب',
@@ -16,6 +16,10 @@ const event = {
 
 const assetBase = 'https://ggewmhvjrnibzgzhusaa.supabase.co/storage/v1/object/public/invitation-assets/';
 const backgroundMusicUrl = assetBase + 'background-music.mp3';
+const coupleLogos = {
+  ar: assetBase + 'arabic_logo.webp',
+  en: assetBase + 'english_logo.webp'
+};
 const flowers = {
   photoLeft: assetBase + 'photo-left.webp',
   photoRight: assetBase + 'photo-right.webp',
@@ -25,10 +29,6 @@ const flowers = {
   section4: assetBase + 'section-4.webp'
 };
 
-const storyPhotos = {
-  teen: assetBase + 'teen-story.webp',
-  current: assetBase + 'current-story.webp'
-};
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -73,8 +73,8 @@ const translations = {
     storyCurrentAlt: 'A recent photograph of us together'
   },
   ar: {
-    openingLabel: 'نتشرف بدعوتكم', openingTitle: 'بداية حكاية جميلة',
-    openingSubtitle: 'فرحتنا تحلى بوجودكم معانا.', open: 'افتح دعوتنا',
+    openingLabel: 'نتشرف بدعوتكم', openingTitle: 'بداية حكايتنا',
+    openingSubtitle: 'فرحتنا تحلى بوجودكم معانا.', open: 'افتح الدعوة',
     families: 'بمشاركة أهلنا وأحبابنا', engagement: 'حفل خطوبتنا',
     welcome: 'نحتفل بخطوبتنا',
     message: 'بكل الحب والسعادة، يسعدنا دعوتكم لمشاركتنا فرحة خطوبتنا والاحتفال معانا باليوم المميز ده.',
@@ -101,7 +101,7 @@ const translations = {
     configError: 'تأكيد الحضور مش متوصل بقاعدة البيانات لسه. راجع إعدادات Supabase.',
     invalidName: 'من فضلك اكتب اسم من حرفين إلى ١٢٠ حرف.',
     invalidCount: 'اختار عدد الحاضرين من ١ إلى ٢٠.',
-    footer: 'صُنع بكل حب', scroll: 'انزل لتكتشف باقي الدعوة',
+    footer: 'صُنع بكل حب', scroll: 'كمل لتحت عشان تشوف باقي الدعوة',
     photoAlt: 'صورتنا مع بعض', photoMissing: 'صورتنا هتظهر هنا',
     musicOn: 'إيقاف الموسيقى', musicOff: 'تشغيل الموسيقى', musicUnavailable: 'تعذر تشغيل الموسيقى. جرّب رفع ملف MP3 بصيغة صوتية صحيحة.',
     storyLabel: 'فصل جميل من حكايتنا', storyTeenAlt: 'صورة من فترة المراهقة',
@@ -209,52 +209,17 @@ function EngagementCalendar({ t }) {
             key={`date-${i}`}
             className={`calendar-day ${day === 18 ? 'calendar-engagement-day' : ''}`}
           >
-            {day === 18 ? <span className="calendar-ring">18</span> : day ?? ''}
+            {day === 18 ? (
+              <span className="calendar-heart" aria-label="18 December">
+                <svg viewBox="0 0 52 48" aria-hidden="true" focusable="false">
+                  <path d="M26 43 C18 36 4 26 4 14 C4 4 16 1 26 12 C36 1 48 4 48 14 C48 26 34 36 26 43 Z" />
+                </svg>
+                <span>18</span>
+              </span>
+            ) : day ?? ''}
           </span>
         ))}
       </div>
-    </div>
-  );
-}
-
-/* A decorative analogue clock fixed at 7:00 PM. No image is needed. */
-function EngagementClock() {
-  return (
-    <div className="engagement-clock-panel" role="img" aria-label="Decorative clock showing 7:00 PM">
-      <svg className="engagement-clock" viewBox="0 0 220 220" aria-hidden="true" focusable="false">
-        <circle cx="110" cy="110" r="101" fill="#f9f7ee" stroke="#b49a65" strokeWidth="1.7" />
-        <circle cx="110" cy="110" r="94" fill="none" stroke="#dfd3b9" strokeWidth="1" />
-        {Array.from({ length: 12 }, (_, i) => (
-          <line
-            key={i}
-            x1="110" y1="19"
-            x2="110" y2={i % 3 === 0 ? '31' : '25'}
-            stroke="#b49a65"
-            strokeWidth={i % 3 === 0 ? 1.8 : 1}
-            transform={`rotate(${i * 30} 110 110)`}
-          />
-        ))}
-        <g fill="#495a40" fontFamily="Georgia, serif" fontSize="14" textAnchor="middle">
-          <text x="110" y="51">XII</text>
-          <text x="170" y="115">III</text>
-          <text x="110" y="179">VI</text>
-          <text x="49" y="115">IX</text>
-        </g>
-        {/* At 7:00 the short hand points down-left to VII; the long hand points straight up. */}
-        <circle cx="73" cy="170" r="20" fill="#fffdf7" stroke="#b49a65" strokeWidth="2" />
-        <circle cx="73" cy="170" r="16.5" fill="none" stroke="#e4d5b4" strokeWidth="1" />
-        <path d="M73 145 l4 5 -4 5 -4 -5 z" fill="#b49a65" />
-        <text x="73" y="175" fontFamily="Georgia, serif" fontSize="12.5"
-          textAnchor="middle" fontWeight="bold" fill="#495a40">VII</text>
-        <line x1="110" y1="110" x2="87" y2="150"
-          stroke="#495a40" strokeWidth="5.2" strokeLinecap="round" />
-        <line x1="110" y1="110" x2="110" y2="55"
-          stroke="#b49a65" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="110" cy="110" r="6" fill="#b49a65" />
-        <circle cx="110" cy="110" r="2" fill="#fffdf7" />
-        <path d="M97 160 Q110 153 123 160" fill="none" stroke="#c6b28a" strokeWidth="1" />
-      </svg>
-      <span className="clock-panel-ornament" aria-hidden="true">✧ ♡ ✧</span>
     </div>
   );
 }
@@ -285,57 +250,6 @@ function CouplePhoto({ t }) {
       <span className="photo-sparkle photo-sparkle-left" aria-hidden="true">✧</span>
       <span className="photo-sparkle photo-sparkle-right" aria-hidden="true">✦</span>
     </div>
-  );
-}
-
-function StoryMoments({ t, isArabic }) {
-  return (
-    <section className="content-section floral-section celebration-section story-journey-inline"
-      data-flower-section aria-label={t.storyLabel}>
-      <FlowerRail image={flowers.section1} side="left" eager />
-      <FlowerRail image={flowers.section3} side="right" eager />
-      <div className="story-journey-inner">
-        <article className="story-card story-card-teen">
-          <div className="story-photo-frame">
-            <img src={storyPhotos.teen} alt={t.storyTeenAlt} className="story-photo" loading="lazy" decoding="async" width="960" height="1200" />
-          </div>
-        </article>
-
-        <div className={`story-connector ${isArabic ? 'story-connector-ar' : ''}`}>
-          <svg viewBox="0 0 320 160" className="story-arrow-svg" aria-hidden="true" focusable="false">
-            <defs>
-              <marker id="storyArrowHead" markerWidth="12" markerHeight="12" refX="8.2" refY="6" orient="auto">
-                <path d="M0,0 L12,6 L0,12 z" fill="#b49a65" />
-              </marker>
-            </defs>
-            <path
-              d={isArabic ? 'M294 30 C246 8, 161 10, 132 58 S72 145, 26 130' : 'M26 30 C74 8, 159 10, 188 58 S248 145, 294 130'}
-              fill="none" stroke="#b49a65" strokeWidth="3" strokeLinecap="round"
-              markerEnd="url(#storyArrowHead)"
-            />
-            <circle cx={isArabic ? '294' : '26'} cy="30" r="4" fill="#b49a65" opacity=".92" />
-          </svg>
-          {/* Mobile-only downward Cupid arrow; desktop arrow is unchanged. */}
-          <svg viewBox="0 0 140 125" className="story-arrow-mobile" aria-hidden="true" focusable="false">
-            <path
-              d={isArabic ? 'M98 8 C36 18, 18 56, 55 82 S88 104, 78 113' : 'M42 8 C104 18, 122 56, 85 82 S52 104, 62 113'}
-              fill="none" stroke="#b49a65" strokeWidth="2.8" strokeLinecap="round"
-            />
-            <path
-              d={isArabic ? 'M62 99 L78 115 L91 99' : 'M49 99 L62 115 L76 99'}
-              fill="none" stroke="#b49a65" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"
-            />
-          </svg>
-          <p className="story-caption">{t.storyLabel}</p>
-        </div>
-
-        <article className="story-card story-card-current">
-          <div className="story-photo-frame">
-            <img src={storyPhotos.current} alt={t.storyCurrentAlt} className="story-photo" loading="lazy" decoding="async" width="1200" height="1500" />
-          </div>
-        </article>
-      </div>
-    </section>
   );
 }
 
@@ -769,8 +683,9 @@ function AdminDashboard({ language, changeLanguage }) {
 }
 
 function App() {
-  const [language, setLanguage] = useState('en');
+  const [language, setLanguage] = useState('ar');
   const [screen, setScreen] = useState('cover');
+  const [showScrollCue, setShowScrollCue] = useState(false);
   const [adminRoute, setAdminRoute] = useState(() => window.location.hash === '#admin');
   const musicRef = useRef(null);
   const fadeFrameRef = useRef(null);
@@ -817,6 +732,17 @@ function App() {
       void warmedImages;
     };
   }, [adminRoute]);
+
+  useEffect(() => {
+    if (screen !== 'invitation' || adminRoute) {
+      setShowScrollCue(false);
+      return;
+    }
+    const updateScrollCue = () => setShowScrollCue(window.scrollY < 130);
+    updateScrollCue();
+    window.addEventListener('scroll', updateScrollCue, { passive: true });
+    return () => window.removeEventListener('scroll', updateScrollCue);
+  }, [screen, adminRoute]);
 
   useScrollFlowers(screen === 'invitation' && !adminRoute);
   useEffect(() => {
@@ -945,6 +871,17 @@ function App() {
         <span aria-hidden="true">◎</span> {isArabic ? 'English' : 'العربية'}
       </button>
 
+      {screen === 'invitation' && showScrollCue && (
+        <button
+          type="button"
+          className="mobile-scroll-cue"
+          onClick={() => window.scrollBy({ top: Math.max(window.innerHeight * 0.72, 280), behavior: 'smooth' })}
+          aria-label={isArabic ? 'اسحب للأسفل لتكملة الدعوة' : 'Scroll down to explore the invitation'}
+        >
+          <span>{isArabic ? 'اسحب لتحت وشوف باقي الدعوة' : 'Scroll down to explore'}</span>
+          <span className="scroll-cue-chevron" aria-hidden="true">⌄</span>
+        </button>
+      )}
       {screen !== 'invitation' ? (
         <section className="cover-screen">
           <div className="cover-side cover-side-left">
@@ -954,6 +891,7 @@ function App() {
             <img src={flowers.section1} className="cover-mirror-image" alt="" aria-hidden="true" decoding="async" loading="eager" fetchPriority="high" />
           </div>
           <div className="cover-content">
+            <img className="couple-logo cover-logo" src={coupleLogos[language]} alt={names} decoding="async" loading="eager" />
             <div className="ornament">✦ ─── ♡ ─── ✦</div>
             <p className="eyebrow">{t.openingLabel}</p>
             <h1>{t.openingTitle}</h1>
@@ -963,7 +901,7 @@ function App() {
                 <div className="envelope-back" />
                 <div className="envelope-paper"><span>✦</span><b>{names}</b><span>♡</span></div>
                 <div className="envelope-flap" /><div className="envelope-pocket" />
-                <div className="wax-seal">♡</div>
+                <div className="wax-seal" aria-hidden="true"><span>♡</span></div>
               </div>
             </div>
             <button className="primary-button" type="button" onClick={openInvitation} disabled={screen === 'opening'}>
@@ -979,6 +917,7 @@ function App() {
               <p className="eyebrow">{t.families}</p>
               <div className="ornament">✦ ─── ♡ ─── ✦</div>
               <h1 className="couple-names">{names}</h1>
+              <img className="couple-logo intro-logo" src={coupleLogos[language]} alt="" aria-hidden="true" loading="eager" decoding="async" />
               <p className="script-heading">{t.engagement}</p>
             </div>
             <CouplePhoto t={t} />
@@ -991,36 +930,15 @@ function App() {
             </div>
           </section>
 
-          <StoryMoments t={t} isArabic={isArabic} />
-
           <FloralSection className="celebration-section" leftImage={flowers.section1} rightImage={flowers.section3} eagerFlowers>
             <p className="eyebrow">✦ {t.engagement} ✦</p><h2>{t.celebration}</h2>
-            <div className="info-grid">
-              <article className="info-card info-card-date">
-                <span className="detail-symbol">✧</span>
+            <div className="info-grid info-grid-simple">
+              <article className="info-card info-card-date info-card-event">
+                <span className="detail-symbol" aria-hidden="true">♡</span>
                 <h3>{t.date}</h3>
                 <p>{formattedDate}</p>
+                <p className="event-time-badge"><span aria-hidden="true">✦</span> {formattedTime} <span aria-hidden="true">✦</span></p>
                 <div className="info-card-visual"><EngagementCalendar t={t} /></div>
-              </article>
-              <article className="info-card info-card-time">
-                <span className="detail-symbol">◷</span>
-                <h3>{t.time}</h3>
-                <p>{formattedTime}</p>
-                <div className="info-card-visual"><EngagementClock /></div>
-              </article>
-              <article className="info-card info-card-venue">
-                <span className="detail-symbol">⌖</span>
-                <h3>{t.venue}</h3>
-                <p>{venue || t.soon}</p>
-                <div className="info-card-visual venue-photo-wrap">
-                  <img
-                    src={event.venuePhoto}
-                    alt={venue || 'The Garden Venue'}
-                    className="venue-preview-image"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
               </article>
             </div>
           </FloralSection>
