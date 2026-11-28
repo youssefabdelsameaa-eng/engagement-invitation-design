@@ -1043,3 +1043,329 @@ button { cursor:pointer; }
   }
   .story-journey-inline .story-arrow-mobile { height: 96px; }
 }
+
+
+/* =============================================================
+   STEP 19 — Arabic-first, personalized envelopes & one date card
+   Existing scroll flowers, photo decorations, RSVP and admin intact
+============================================================= */
+
+/* Language-responsive monogram: original artwork is served from Supabase. */
+.couple-logo {
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  height: auto;
+  margin-inline: auto;
+  filter: drop-shadow(0 3px 7px rgba(89, 75, 47, .09));
+}
+.cover-logo {
+  width: 74px;
+  height: 74px;
+  max-width: 18vw;
+  max-height: 18vw;
+  margin-bottom: 4px;
+}
+.intro-logo {
+  width: 54px;
+  height: 54px;
+  max-width: 15vw;
+  max-height: 15vw;
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+
+/* A slightly larger, more delicate envelope. All geometry is relative
+   so the heart stays centered at any phone width. */
+.envelope-stage {
+  width: min(390px, 94vw);
+  height: 256px;
+  margin: 8px auto 24px;
+  transform: none;
+}
+.new-envelope {
+  width: min(338px, 84vw);
+  height: auto;
+  aspect-ratio: 280 / 175;
+  filter: drop-shadow(0 18px 18px rgba(57, 68, 49, .15));
+}
+.envelope-back {
+  background: linear-gradient(145deg, #cbd5c1, #aebfa6);
+  border: 1px solid rgba(169, 154, 113, .35);
+}
+.envelope-paper {
+  top: 7%; left: 6%; width: 88%; height: 86%;
+  padding: 10px 16px;
+  gap: 8px;
+  background: linear-gradient(145deg, #fffefa, #f9f5eb);
+  box-shadow: 0 2px 10px rgba(67, 72, 55, .08);
+}
+.envelope-paper b { font-size: clamp(18px, 3.5vw, 26px); }
+.envelope-pocket { background: #dfe6d6; }
+.envelope-pocket::after { background: #c4d0bc; }
+.envelope-flap { background: #bccbb1; }
+.wax-seal {
+  top: 50%; left: 50%;
+  width: 50px; height: 50px;
+  transform: translate(-50%, -50%);
+  border: 3px double #f2e0b1;
+  background: radial-gradient(circle at 32% 24%, #d3bc89, #af915d 74%);
+  box-shadow: 0 2px 8px rgba(98, 85, 52, .27), inset 0 0 0 2px rgba(255,255,255,.16);
+  padding: 0;
+  line-height: 1;
+}
+.wax-seal span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%; height: 100%;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+.envelope-stage::before,
+.envelope-stage::after {
+  position: absolute;
+  z-index: -1;
+  content: '✧';
+  font-size: 25px;
+  color: var(--gold);
+  opacity: .72;
+  pointer-events: none;
+}
+.envelope-stage::before { top: 14%; left: 3%; }
+.envelope-stage::after { bottom: 17%; right: 3%; }
+
+/* The time is shown with the date, not as an extra clock card. */
+.celebration-section .info-grid.info-grid-simple {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 470px;
+  margin: 0 auto;
+  gap: 0;
+}
+.celebration-section .info-card.info-card-event {
+  padding: 28px 26px 30px;
+  width: 100%;
+  min-width: 0;
+  background: rgba(255,253,247,.94);
+}
+.celebration-section .info-card-event .info-card-visual {
+  width: min(100%, 300px);
+  margin: 14px auto 0;
+}
+.celebration-section .info-card-event .engagement-calendar {
+  width: 100%;
+  height: 334px;
+  min-height: 0;
+  margin: 0;
+  padding: 22px 20px 20px;
+}
+.celebration-section .info-card-event .calendar-grid {
+  grid-template-rows: repeat(6, minmax(0,1fr));
+}
+.celebration-section .info-card-event .calendar-day,
+.celebration-section .info-card-event .calendar-weekday {
+  font-size: 12px;
+}
+.celebration-section .info-card-event .calendar-weekday { font-size: 11px; }
+.celebration-section .info-card-event .calendar-month { font-size: 13px; padding-bottom: 12px; }
+.celebration-section .info-card-event .event-time-badge {
+  margin: 8px auto 0;
+  min-height: 0;
+  font-size: clamp(25px, 3vw, 32px);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--olive);
+  font-variant-numeric: lining-nums;
+}
+.event-time-badge span {
+  color: var(--gold);
+  font-size: 14px;
+  margin: 0 8px;
+  vertical-align: middle;
+}
+.calendar-heart {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 40px;
+  color: var(--olive);
+  font-size: 11px;
+  font-weight: 700;
+  transform: translateY(-2px);
+}
+.calendar-heart svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: #fffaf0;
+  stroke: #b49a65;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 1px 1px rgba(113,92,61,.18));
+}
+.calendar-heart span { position: relative; z-index: 1; padding-top: 3px; }
+
+/* Persistent, clickable instruction until the guest actually scrolls.
+   Below the invitation only, not on the opening cover or admin route. */
+.mobile-scroll-cue { display: none; }
+
+@media (max-width: 650px) {
+  .cover-screen {
+    padding: 70px 13px 28px;
+  }
+  .cover-content h1 {
+    font-size: clamp(38px, 10vw, 58px);
+    margin: 7px auto;
+  }
+  .cover-content .ornament { margin: 9px auto; }
+  .cover-subtitle { margin-bottom: 8px; }
+  .cover-logo { width: 62px; height: 62px; max-width: 19vw; max-height: 19vw; margin-bottom: 0; }
+  .envelope-stage {
+    width: min(350px, 96vw);
+    height: 232px;
+    margin: 0 auto 12px;
+    transform: none;
+  }
+  .new-envelope { width: min(315px, 84vw); }
+  .envelope-paper b { font-size: clamp(18px, 5.2vw, 24px); }
+  .cover-content .primary-button { min-height: 49px; }
+  .bottom-ornament { margin-top: 12px; }
+  .intro-logo { width: 46px; height: 46px; max-width: 14vw; max-height: 14vw; }
+  .celebration-section .info-card.info-card-event { padding: 20px 12px 22px; }
+  .celebration-section .info-card-event .info-card-visual { width: min(100%, 278px); }
+  .celebration-section .info-card-event .engagement-calendar {
+    height: 322px; min-height: 0; padding: 17px 17px 18px;
+  }
+  .celebration-section .info-card-event .calendar-month { font-size: 12px; }
+  .celebration-section .info-card-event .calendar-day,
+  .celebration-section .info-card-event .calendar-weekday { height: auto; }
+  .mobile-scroll-cue {
+    position: fixed;
+    z-index: 95;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    width: max-content;
+    max-width: calc(100vw - 42px);
+    padding: 10px 23px 7px;
+    border: 1px solid #d8c6a2;
+    border-radius: 40px;
+    background: rgba(255,253,247,.97);
+    box-shadow: 0 8px 25px rgba(73,90,64,.13);
+    color: var(--olive);
+    font-family: 'Amiri', serif;
+    font-size: 17px;
+    line-height: 1.35;
+    text-align: center;
+    animation: cuePop 450ms ease both;
+  }
+  .invitation-site[lang='en'] .mobile-scroll-cue { font-family:'Montserrat',sans-serif; font-size: 12px; }
+  .scroll-cue-chevron {
+    display: block;
+    font-size: 26px;
+    line-height: .65;
+    color: var(--gold);
+    animation: scrollArrowBounce 1.1s ease-in-out infinite;
+  }
+}
+@keyframes cuePop {
+  from { opacity: 0; transform: translate(-50%, 15px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (max-height: 690px) and (max-width: 650px) {
+  .cover-screen { padding: 52px 12px 20px; }
+  .cover-logo { height: 48px; width: 48px; max-width: 16vw; max-height: 16vw; }
+  .cover-content h1 { font-size: 37px; }
+  .cover-content .ornament { margin: 5px auto; }
+  .cover-subtitle { font-size: 15px; }
+  .envelope-stage { height: 182px; }
+  .new-envelope { width: min(260px, 77vw); }
+  .cover-content .primary-button { padding: 10px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-chevron { animation: none; }
+}
+
+
+/* =============================================================
+   STEP 21 — Corrected bilingual monogram scale & date heart
+   Overrides earlier small-screen caps without changing animations.
+============================================================= */
+/* The monograms are detailed artwork: allow them to be legible. */
+.cover-content .couple-logo.cover-logo {
+  display: block;
+  width: 140px;
+  height: 140px;
+  max-width: none;
+  max-height: none;
+  margin: 0 auto 2px;
+  object-fit: contain;
+}
+.intro-heading .couple-logo.intro-logo {
+  display: block;
+  width: 104px;
+  height: 104px;
+  max-width: none;
+  max-height: none;
+  margin: 3px auto;
+  object-fit: contain;
+}
+
+/* Put the date number at the mathematical center of the SVG heart,
+   not slightly below it due to line-height / inherited padding. */
+.celebration-section .calendar-engagement-day {
+  display: grid;
+  place-items: center;
+}
+.celebration-section .calendar-heart {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto;
+  padding: 0;
+  transform: none;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  isolation: isolate;
+}
+.celebration-section .calendar-heart svg {
+  inset: 0;
+  width: 40px;
+  height: 40px;
+}
+.celebration-section .calendar-heart > span {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 650px) {
+  .cover-content .couple-logo.cover-logo {
+    width: 110px;
+    height: 110px;
+  }
+  .intro-heading .couple-logo.intro-logo {
+    width: 85px;
+    height: 85px;
+  }
+}
+@media (max-width: 650px) and (max-height: 690px) {
+  .cover-content .couple-logo.cover-logo {
+    width: 82px;
+    height: 82px;
+  }
+}
