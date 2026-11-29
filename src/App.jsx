@@ -984,7 +984,7 @@ function App() {
                 <h3>{t.date}</h3>
                 <p>{formattedDate}</p>
                 <p className="event-time-label">{t.time}</p>
-                <p className="event-time-badge"><span aria-hidden="true">✦</span> {formattedTime} <span aria-hidden="true">✦</span></p>
+                <p className="event-time-badge"><span aria-hidden="true" className="event-time-star">✦</span><span className="event-time-value">{formattedTime}</span><span aria-hidden="true" className="event-time-star">✦</span></p>
                 <div className="info-card-visual"><EngagementCalendar t={t} /></div>
               </article>
             </div>
