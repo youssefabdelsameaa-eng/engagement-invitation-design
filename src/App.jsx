@@ -77,14 +77,14 @@ const translations = {
   ar: {
     openingLabel: 'نتشرف بدعوتكم', openingTitle: 'بداية حكايتنا',
     openingSubtitle: 'فرحتنا تحلى بوجودكم معانا.', open: 'افتح الدعوة',
-    families: 'بمشاركة أهلنا وأحبابنا', engagement: 'حفل خطوبتنا',
+    families: 'بمشاركة أهلنا وحبايبنا', engagement: 'حفل خطوبتنا',
     welcome: 'نحتفل بخطوبتنا',
-    message: 'بكل الحب والسعادة، يسعدنا دعوتكم لمشاركتنا فرحة خطوبتنا والاحتفال معانا باليوم المميز ده.',
+    message: 'بكل الحب والسعادة، يسعدنا دعوتكم لمشاركتنا حفل خطوبتنا والاحتفال معانا.',
     celebration: 'تفاصيل الحفل', date: 'التاريخ', time: 'الساعة', venue: 'المكان',
     calendarMonth: 'ديسمبر ٢٠٢٦', calendarDays: ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'],
     soon: 'سيتم الإعلان قريبًا', location: 'موقع الحفل', findUs: 'مستنيينكم هنا',
     address: 'سيتم إضافة عنوان المكان قريبًا', mapPlaceholder: 'سيظهر موقع الحفل هنا',
-    directions: 'افتح خرائط جوجل', countdown: 'العد التنازلي لخطوبتنا',
+    directions: 'افتح خرائط جوجل', countdown: 'العد التنازلي',
     days: 'يوم', hours: 'ساعة', minutes: 'دقيقة', seconds: 'ثانية',
     started: 'يوم خطوبتنا جه!',
     rsvp: 'هتنورونا؟', rsvpMessage: 'وجودكم معانا هيكمل فرحتنا في يوم خطوبتنا.',
@@ -103,7 +103,7 @@ const translations = {
     configError: 'تأكيد الحضور مش متوصل بقاعدة البيانات لسه. راجع إعدادات Supabase.',
     invalidName: 'من فضلك اكتب اسم من حرفين إلى ١٢٠ حرف.',
     invalidCount: 'اختار عدد الحاضرين من ١ إلى ٢٠.',
-    footer: 'صُنع بكل حب', scroll: 'كمل لتحت عشان تشوف باقي الدعوة',
+    footer: 'صُنع بكل حب', scroll: 'اسحب لتحت وشوف باقي الدعوة',
     photoAlt: 'صورتنا مع بعض', photoMissing: 'صورتنا هتظهر هنا',
     beginningPhotoCaption: 'بدأت من هنا', beginningPhotoAlt: 'صورتنا في احتفالنا مع بعض',
     musicOn: 'إيقاف الموسيقى', musicOff: 'تشغيل الموسيقى', musicUnavailable: 'تعذر تشغيل الموسيقى. جرّب رفع ملف MP3 بصيغة صوتية صحيحة.',
@@ -250,8 +250,6 @@ function CouplePhoto({ t }) {
           />
         )}
       </div>
-      <span className="photo-sparkle photo-sparkle-left" aria-hidden="true">✧</span>
-      <span className="photo-sparkle photo-sparkle-right" aria-hidden="true">✦</span>
     </div>
   );
 }
@@ -985,6 +983,7 @@ function App() {
                 <span className="detail-symbol" aria-hidden="true">♡</span>
                 <h3>{t.date}</h3>
                 <p>{formattedDate}</p>
+                <p className="event-time-label">{t.time}</p>
                 <p className="event-time-badge"><span aria-hidden="true">✦</span> {formattedTime} <span aria-hidden="true">✦</span></p>
                 <div className="info-card-visual"><EngagementCalendar t={t} /></div>
               </article>
