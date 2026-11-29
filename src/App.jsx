@@ -16,6 +16,7 @@ const event = {
 
 const assetBase = 'https://ggewmhvjrnibzgzhusaa.supabase.co/storage/v1/object/public/invitation-assets/';
 const backgroundMusicUrl = assetBase + 'background-music.mp3';
+const ourStoryPhotoUrl = assetBase + 'our-story-photo.webp';
 const coupleLogos = {
   ar: assetBase + 'arabic_logo.webp',
   en: assetBase + 'english_logo.webp'
@@ -68,6 +69,7 @@ const translations = {
     invalidCount: 'Please select between 1 and 20 attendees.',
     footer: 'Made with love', scroll: 'SCROLL TO EXPLORE',
     photoAlt: 'Our photograph together', photoMissing: 'Our photograph will appear here',
+    beginningPhotoCaption: 'It All Started Here', beginningPhotoAlt: 'Our engagement celebration photograph',
     musicOn: 'Pause music', musicOff: 'Play music', musicUnavailable: 'Music could not play. Try a properly encoded MP3 file.',
     storyLabel: 'A Beautiful Chapter', storyTeenAlt: 'A photograph from our teenage years',
     storyCurrentAlt: 'A recent photograph of us together'
@@ -103,6 +105,7 @@ const translations = {
     invalidCount: 'اختار عدد الحاضرين من ١ إلى ٢٠.',
     footer: 'صُنع بكل حب', scroll: 'كمل لتحت عشان تشوف باقي الدعوة',
     photoAlt: 'صورتنا مع بعض', photoMissing: 'صورتنا هتظهر هنا',
+    beginningPhotoCaption: 'بدأت من هنا', beginningPhotoAlt: 'صورتنا في احتفالنا مع بعض',
     musicOn: 'إيقاف الموسيقى', musicOff: 'تشغيل الموسيقى', musicUnavailable: 'تعذر تشغيل الموسيقى. جرّب رفع ملف MP3 بصيغة صوتية صحيحة.',
     storyLabel: 'فصل جميل من حكايتنا', storyTeenAlt: 'صورة من فترة المراهقة',
     storyCurrentAlt: 'صورة حديثة لنا'
@@ -250,6 +253,49 @@ function CouplePhoto({ t }) {
       <span className="photo-sparkle photo-sparkle-left" aria-hidden="true">✧</span>
       <span className="photo-sparkle photo-sparkle-right" aria-hidden="true">✦</span>
     </div>
+  );
+}
+
+function BeginningPhoto({ t }) {
+  const sectionRef = useRef(null);
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    const element = sectionRef.current;
+    if (!element) return;
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setRevealed(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setRevealed(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.12, rootMargin: '0px 0px 90px 0px' });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section ref={sectionRef} className={`beginning-moment ${revealed ? 'beginning-moment-visible' : ''}`} aria-label={t.beginningPhotoCaption}>
+      <div className="beginning-photo-wrap">
+        <div className="beginning-photo-frame">
+          <img
+            className="beginning-photo-image"
+            src={ourStoryPhotoUrl}
+            alt={t.beginningPhotoAlt}
+            loading="lazy"
+            decoding="async"
+            width="1152"
+            height="1536"
+          />
+        </div>
+        <img className="beginning-flower beginning-flower-top" src={flowers.photoRight} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <img className="beginning-flower beginning-flower-bottom" src={flowers.photoLeft} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      </div>
+      <p className="beginning-caption">{t.beginningPhotoCaption} <span aria-hidden="true">♡</span></p>
+    </section>
   );
 }
 
@@ -929,6 +975,8 @@ function App() {
               <span className="scroll-arrow" aria-hidden="true">↓</span>
             </div>
           </section>
+
+          <BeginningPhoto t={t} />
 
           <FloralSection className="celebration-section" leftImage={flowers.section1} rightImage={flowers.section3} eagerFlowers>
             <p className="eyebrow">✦ {t.engagement} ✦</p><h2>{t.celebration}</h2>
