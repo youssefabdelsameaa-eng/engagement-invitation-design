@@ -1431,10 +1431,11 @@ button { cursor:pointer; }
   filter: drop-shadow(0 3px 6px rgba(70,76,53,.1));
 }
 .beginning-flower-top {
-  top: -12px;
-  right: -10px;
+  top: -18px;
+  right: -8px;
   width: 72px;
-  transform: rotate(180deg);
+  transform: rotate(0deg);
+  transform-origin: center;
 }
 .beginning-flower-bottom {
   top: 44px;
@@ -1463,8 +1464,8 @@ button { cursor:pointer; }
   .beginning-photo-wrap { width: min(100%, 270px); }
   .beginning-photo-frame { padding: 7px; }
   .beginning-flower-top {
-    top: -8px;
-    right: -8px;
+    top: -14px;
+    right: -6px;
     width: 56px;
   }
   .beginning-flower-bottom {
@@ -1530,14 +1531,19 @@ button { cursor:pointer; }
   justify-content: center;
 }
 .invitation-site[lang='ar'] .celebration-section .info-card-event .event-time-badge {
-  direction: rtl;
+  direction: ltr;
   margin-inline: auto;
 }
+.invitation-site[lang='ar'] .celebration-section .info-card-event .event-time-value {
+  direction: rtl;
+}
 .celebration-section .info-card-event .event-time-badge {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto auto auto;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  justify-items: center;
+  column-gap: 10px;
   width: fit-content;
   max-width: 100%;
   padding: 12px 20px;
@@ -1550,6 +1556,17 @@ button { cursor:pointer; }
   font-weight: 600;
   line-height: 1;
   color: var(--olive);
+  direction: ltr;
+}
+.event-time-star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.event-time-value {
+  display: block;
+  text-align: center;
+  white-space: nowrap;
 }
 .invitation-site[lang='ar'] .celebration-section .info-card-event .event-time-badge {
   font-family: 'Aref Ruqaa','Amiri',serif;
