@@ -1442,7 +1442,7 @@ button { cursor:pointer; }
   top: -6px;
   left: -22px;
   width: 88px;
-  transform: rotate(0deg);
+  transform: rotate(180deg);
   transform-origin: 50% 50%;
 }
 .beginning-caption {
@@ -1476,7 +1476,7 @@ button { cursor:pointer; }
     top: -10px;
     left: -14px;
     width: 72px;
-    transform: rotate(0deg);
+    transform: rotate(180deg);
     transform-origin: 50% 50%;
   }
   .beginning-caption { font-size: 32px; margin-top: 24px; }
