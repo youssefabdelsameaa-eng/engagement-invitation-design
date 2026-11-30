@@ -1431,18 +1431,18 @@ button { cursor:pointer; }
   filter: drop-shadow(0 3px 6px rgba(70,76,53,.1));
 }
 .beginning-flower-top {
-  top: -18px;
+  top: -6px;
   right: -8px;
   width: 72px;
-  transform: rotate(0deg);
-  transform-origin: center;
+  transform: rotate(180deg);
+  transform-origin: 50% 50%;
 }
 .beginning-flower-bottom {
   /* This is the tall LEFT-SIDE bouquet, despite its legacy class name. */
-  top: 22px;
+  top: -6px;
   left: -22px;
   width: 88px;
-  transform: rotate(180deg);
+  transform: rotate(0deg);
   transform-origin: 50% 50%;
 }
 .beginning-caption {
@@ -1466,15 +1466,17 @@ button { cursor:pointer; }
   .beginning-photo-wrap { width: min(100%, 270px); }
   .beginning-photo-frame { padding: 7px; }
   .beginning-flower-top {
-    top: -14px;
+    top: -8px;
     right: -6px;
     width: 56px;
+    transform: rotate(180deg);
+    transform-origin: 50% 50%;
   }
   .beginning-flower-bottom {
-    top: 18px;
+    top: -10px;
     left: -14px;
     width: 72px;
-    transform: rotate(180deg);
+    transform: rotate(0deg);
     transform-origin: 50% 50%;
   }
   .beginning-caption { font-size: 32px; margin-top: 24px; }
