@@ -48,7 +48,7 @@ const translations = {
     calendarMonth: 'DECEMBER 2026', calendarDays: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
     soon: 'To be announced', location: 'THE LOCATION', findUs: 'Join Us Here',
     address: 'Venue address coming soon', mapPlaceholder: 'Our celebration venue will appear here',
-    directions: 'Get Directions', countdown: 'Until Our Engagement',
+    directions: 'Get Directions', dressColorNote: "You’re welcome to wear any color you love, except this shade ♡", countdown: 'Until Our Engagement',
     days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds',
     started: 'Our engagement day is here!',
     rsvp: 'Will You Join Us?', rsvpMessage: 'We would be so happy to celebrate our engagement with you.',
@@ -84,7 +84,7 @@ const translations = {
     calendarMonth: 'ديسمبر ٢٠٢٦', calendarDays: ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'],
     soon: 'سيتم الإعلان قريبًا', location: 'موقع الحفل', findUs: 'مستنيينكم هنا',
     address: 'سيتم إضافة عنوان المكان قريبًا', mapPlaceholder: 'سيظهر موقع الحفل هنا',
-    directions: 'افتح خرائط جوجل', countdown: 'العد التنازلي',
+    directions: 'افتح خرائط جوجل', dressColorNote: 'ممكن تلبسوا أي لون تحبوه، ما عدا الدرجة دي ♡', countdown: 'العد التنازلي',
     days: 'يوم', hours: 'ساعة', minutes: 'دقيقة', seconds: 'ثانية',
     started: 'يوم خطوبتنا جه!',
     rsvp: 'هتنورونا؟', rsvpMessage: 'وجودكم معانا هيكمل فرحتنا في يوم خطوبتنا.',
@@ -197,7 +197,10 @@ function Countdown({ t }) {
 }
 
 /* A small illustrated calendar, Monday-first. 1 December 2026 is Tuesday. */
-function EngagementCalendar({ t }) {
+function EngagementCalendar({ t, language }) {
+  const formatDay = (day) => language === 'ar'
+    ? new Intl.NumberFormat('ar-EG-u-nu-arab').format(day)
+    : String(day);
   const cells = [null, ...Array.from({ length: 31 }, (_, i) => i + 1)];
 
   return (
@@ -217,9 +220,9 @@ function EngagementCalendar({ t }) {
                 <svg viewBox="0 0 52 48" aria-hidden="true" focusable="false">
                   <path d="M26 43 C18 36 4 26 4 14 C4 4 16 1 26 12 C36 1 48 4 48 14 C48 26 34 36 26 43 Z" />
                 </svg>
-                <span>18</span>
+                <span>{formatDay(18)}</span>
               </span>
-            ) : day ?? ''}
+            ) : day == null ? '' : formatDay(day)}
           </span>
         ))}
       </div>
@@ -985,7 +988,7 @@ function App() {
                 <p>{formattedDate}</p>
                 <p className="event-time-label">{t.time}</p>
                 <p className="event-time-badge"><span aria-hidden="true" className="event-time-star">✦</span><span className="event-time-value">{formattedTime}</span><span aria-hidden="true" className="event-time-star">✦</span></p>
-                <div className="info-card-visual"><EngagementCalendar t={t} /></div>
+                <div className="info-card-visual"><EngagementCalendar t={t} language={language} /></div>
               </article>
             </div>
           </FloralSection>
@@ -1005,6 +1008,10 @@ function App() {
                 <span className="detail-symbol">⌖</span>
                 <h3>{venue || t.soon}</h3><p>{address || t.address}</p>
                 {event.mapsUrl && <a className="primary-button" href={event.mapsUrl} target="_blank" rel="noopener noreferrer">{t.directions}</a>}
+                <div className="dress-color-note" role="note">
+                  <span className="dress-color-swatch" aria-hidden="true" />
+                  <p>{t.dressColorNote}</p>
+                </div>
               </div>
             </div>
           </FloralSection>
