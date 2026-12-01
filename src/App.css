@@ -1636,57 +1636,6 @@ button { cursor:pointer; }
   padding-block: 8px;
   text-wrap: balance;
 }
-/* Dress-colour reminder appears below, NOT inside, the venue card. */
-.location-section .dress-color-note {
-  position: relative;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  width: min(100% - 32px, 620px);
-  margin: 32px auto 6px;
-  padding: 0 16px 10px;
-  text-align: center;
-  color: var(--olive);
-}
-.location-section .dress-color-divider {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
-  color: var(--gold);
-  font-size: 19px;
-  line-height: 1;
-  margin-bottom: 8px;
-}
-.location-section .dress-color-divider::before,
-.location-section .dress-color-divider::after {
-  content: '';
-  height: 1px;
-  flex: 1;
-  background: var(--border);
-}
-.location-section .dress-color-swatch {
-  display: block;
-  flex: 0 0 auto;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background-color: #EAD6BA;
-  border: 4px solid var(--cream);
-  outline: 1px solid #b49a65;
-  box-shadow: 0 3px 12px rgba(107, 90, 63, .14);
-}
-.location-section .dress-color-note p {
-  margin: 0;
-  color: #676b5d;
-  font: 500 14px/1.65 'Montserrat', sans-serif;
-  max-width: 440px;
-}
-.invitation-site[lang='ar'] .location-section .dress-color-note p {
-  font: 21px/1.65 'Amiri', serif;
-}
 @media (max-width: 650px) {
   .invitation-site[lang='en'] .couple-names {
     font-size: clamp(53px, 11vw, 78px);
@@ -1704,8 +1653,45 @@ button { cursor:pointer; }
   }
   .music-toggle .music-icon { font-size: 18px; }
   .music-toggle .music-text { font-size: 10px; }
-  .location-section .dress-color-note { margin-top: 25px; padding: 0 8px 6px; }
-  .location-section .dress-color-swatch { width: 44px; height: 44px; }
   .invitation-site[lang='en'] .couple-names { font-size: clamp(58px, 12vw, 86px); }
 
+}
+
+/* V32 — Guest messages display (no opt-in checkbox). */
+.guest-wishes {
+  position: relative;
+  z-index: 4;
+  width: min(100%, 565px);
+  margin: 26px auto 0;
+  padding: 22px 22px 26px;
+  border: 1px solid var(--border);
+  background: rgba(255, 253, 247, .94);
+  box-shadow: 0 10px 30px rgba(57, 68, 49, .05);
+  text-align: center;
+}
+.guest-wishes-heading { font-size: 15px; color: var(--gold); letter-spacing: 2px; }
+.guest-wishes h3 { font: 500 30px/1.35 'Cormorant Garamond', Georgia, serif; margin: 9px 0 15px; }
+.invitation-site[lang='ar'] .guest-wishes h3 { font: 30px/1.5 'Aref Ruqaa', 'Amiri', serif; }
+.guest-wishes-empty { font: 18px/1.6 'Cormorant Garamond', Georgia, serif; color: var(--muted); }
+.invitation-site[lang='ar'] .guest-wishes-empty { font-family: 'Amiri', serif; }
+.guest-wishes-scroll {
+  max-height: 280px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--sage) transparent;
+  scrollbar-width: thin;
+  padding: 0 6px;
+  text-align: start;
+}
+.guest-wishes-scroll:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.guest-wish { margin: 0 0 12px; padding: 15px 17px; border: 1px solid #ece5d4; background: #fbf8f0; }
+.guest-wish:last-child { margin-bottom: 0; }
+.guest-wish-message { color: var(--olive); margin: 0 0 6px; font: 18px/1.5 'Cormorant Garamond', Georgia, serif; overflow-wrap: anywhere; }
+.guest-wish-name { font: 500 11px/1.5 'Montserrat', sans-serif; letter-spacing: .2px; color: #907b58; overflow-wrap: anywhere; }
+.invitation-site[lang='ar'] .guest-wish-message { font: 20px/1.6 'Amiri', serif; }
+.invitation-site[lang='ar'] .guest-wish-name { font: 17px/1.5 'Amiri', serif; }
+@media (max-width: 650px) {
+  .guest-wishes { margin-top: 18px; padding: 18px 13px 21px; }
+  .guest-wishes-scroll { max-height: 235px; padding-inline: 3px; }
+  .guest-wish { padding: 12px 13px; }
 }
