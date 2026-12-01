@@ -48,7 +48,7 @@ const translations = {
     calendarMonth: 'DECEMBER 2026', calendarDays: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
     soon: 'To be announced', location: 'THE LOCATION', findUs: 'Join Us Here',
     address: 'Venue address coming soon', mapPlaceholder: 'Our celebration venue will appear here',
-    directions: 'Get Directions', dressColorNote: "You’re welcome to wear any color you love, except this shade ♡", countdown: 'Until Our Engagement',
+    directions: 'Get Directions', countdown: 'Until Our Engagement',
     days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds',
     started: 'Our engagement day is here!',
     rsvp: 'Will You Join Us?', rsvpMessage: 'We would be so happy to celebrate our engagement with you.',
@@ -58,6 +58,9 @@ const translations = {
     guests: 'Number of attendees (including you)',
     guestNote: 'Please include yourself in this number.',
     messageLabel: 'A little message (optional)', messagePlaceholder: 'Leave us a note...',
+    guestWishesTitle: 'Messages from our guests',
+    guestWishesEmpty: 'Your lovely messages will appear here ♡',
+    guestWishesUnavailable: 'Guest messages are temporarily unavailable.',
     submit: 'Send RSVP', sending: 'Sending...',
     successTitle: 'Thank you for replying!',
     successText: 'Your response has been received. We look forward to celebrating with you!',
@@ -84,7 +87,7 @@ const translations = {
     calendarMonth: 'ديسمبر ٢٠٢٦', calendarDays: ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'],
     soon: 'سيتم الإعلان قريبًا', location: 'موقع الحفل', findUs: 'مستنيينكم هنا',
     address: 'سيتم إضافة عنوان المكان قريبًا', mapPlaceholder: 'سيظهر موقع الحفل هنا',
-    directions: 'افتح خرائط جوجل', dressColorNote: 'ممكن تلبسوا أي لون تحبوه، ما عدا الدرجة دي ♡', countdown: 'العد التنازلي',
+    directions: 'افتح خرائط جوجل', countdown: 'العد التنازلي',
     days: 'يوم', hours: 'ساعة', minutes: 'دقيقة', seconds: 'ثانية',
     started: 'يوم خطوبتنا جه!',
     rsvp: 'هتنورونا؟', rsvpMessage: 'وجودكم معانا هيكمل فرحتنا في يوم خطوبتنا.',
@@ -94,6 +97,9 @@ const translations = {
     guests: 'عدد الحاضرين (شامل حضرتك)',
     guestNote: 'من فضلك احسب نفسك ضمن العدد.',
     messageLabel: 'رسالة لينا (اختياري)', messagePlaceholder: 'اكتب رسالة لطيفة...',
+    guestWishesTitle: 'رسائل حبايبنا',
+    guestWishesEmpty: 'رسائلكم الحلوة هتظهر هنا ♡',
+    guestWishesUnavailable: 'الرسائل مش متاحة دلوقتي.',
     submit: 'تأكيد الرد', sending: 'جارٍ الإرسال...',
     successTitle: 'شكرًا على ردك!',
     successText: 'وصلنا تأكيدك، ومستنيين نشوفك في يوم فرحتنا!',
@@ -302,7 +308,7 @@ function BeginningPhoto({ t }) {
 
 /* The database only allows INSERT for public guests.
    Do not add .select() after insert: that would require read access. */
-function RSVPForm({ t, language }) {
+function RSVPForm({ t, language, onResponseSent }) {
   const [name, setName] = useState('');
   const [attendance, setAttendance] = useState('attending');
   const [guestCount, setGuestCount] = useState('1');
@@ -342,6 +348,7 @@ function RSVPForm({ t, language }) {
       if (insertError) throw insertError;
       setSentStatus(attendance);
       setSent(true);
+      if (onResponseSent) onResponseSent();
     } catch (err) {
       console.error('RSVP submission failed:', err);
       setError(t.errorText);
@@ -407,6 +414,7 @@ function RSVPForm({ t, language }) {
           placeholder={t.messagePlaceholder} maxLength={500} disabled={busy} />
       </div>
 
+
       {error && <p className="rsvp-error" role="alert">{error}</p>}
       <button className="primary-button rsvp-submit" type="submit" disabled={busy}>
         {busy ? t.sending : t.submit} <span aria-hidden="true">✧</span>
@@ -415,6 +423,60 @@ function RSVPForm({ t, language }) {
   );
 }
 
+
+/* Guest names and non-empty messages are publicly displayed by explicit organizer choice.
+   The RPC never returns guest counts, attendance status, or contact details. */
+function GuestMessages({ t, revision }) {
+  const [messages, setMessages] = useState([]);
+  const [status, setStatus] = useState('loading');
+
+  useEffect(() => {
+    let active = true;
+    if (!supabase) {
+      setStatus('unavailable');
+      return () => { active = false; };
+    }
+    setStatus('loading');
+    supabase.rpc('get_engagement_guest_messages', { p_limit: 200 })
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (error) {
+          console.warn('Guest messages could not load:', error.message);
+          setStatus('unavailable');
+          return;
+        }
+        setMessages(Array.isArray(data) ? data : []);
+        setStatus('ready');
+      })
+      .catch(() => {
+        if (active) setStatus('unavailable');
+      });
+    return () => { active = false; };
+  }, [revision]);
+
+  return (
+    <aside className="guest-wishes" aria-label={t.guestWishesTitle}>
+      <div className="guest-wishes-heading" aria-hidden="true">✧ ── ♡ ── ✧</div>
+      <h3>{t.guestWishesTitle}</h3>
+      {status === 'loading' ? (
+        <p className="guest-wishes-empty">…</p>
+      ) : status === 'unavailable' ? (
+        <p className="guest-wishes-empty">{t.guestWishesUnavailable}</p>
+      ) : messages.length === 0 ? (
+        <p className="guest-wishes-empty">{t.guestWishesEmpty}</p>
+      ) : (
+        <div className="guest-wishes-scroll" tabIndex={0} role="region" aria-label={t.guestWishesTitle}>
+          {messages.map((item, index) => (
+            <blockquote className="guest-wish" key={`${index}-${item.guest_name}`}>
+              <p className="guest-wish-message" dir="auto">{item.message}</p>
+              <footer className="guest-wish-name" dir="auto">— {item.guest_name}</footer>
+            </blockquote>
+          ))}
+        </div>
+      )}
+    </aside>
+  );
+}
 
 /* ============================================================
    PRIVATE ADMIN DASHBOARD
@@ -731,6 +793,7 @@ function AdminDashboard({ language, changeLanguage }) {
 
 function App() {
   const [language, setLanguage] = useState('ar');
+  const [messagesRevision, setMessagesRevision] = useState(0);
   const [screen, setScreen] = useState('cover');
   const [showScrollCue, setShowScrollCue] = useState(false);
   const [adminRoute, setAdminRoute] = useState(() => window.location.hash === '#admin');
@@ -1010,11 +1073,6 @@ function App() {
                 {event.mapsUrl && <a className="primary-button" href={event.mapsUrl} target="_blank" rel="noopener noreferrer">{t.directions}</a>}
               </div>
             </div>
-            <div className="dress-color-note" role="note">
-              <div className="dress-color-divider" aria-hidden="true"><span>♡</span></div>
-              <span className="dress-color-swatch" aria-hidden="true" />
-              <p>{t.dressColorNote}</p>
-            </div>
           </FloralSection>
 
           <FloralSection className="countdown-section countdown-symmetric" leftImage={flowers.section4} rightImage={flowers.section4}>
@@ -1024,7 +1082,8 @@ function App() {
           <FloralSection className="rsvp-section rsvp-symmetric" leftImage={flowers.section1} rightImage={flowers.section1}>
             <div className="ornament">❦</div>
             <h2>{t.rsvp}</h2><p>{t.rsvpMessage}</p>
-            <RSVPForm t={t} language={language} />
+            <RSVPForm t={t} language={language} onResponseSent={() => setMessagesRevision((n) => n + 1)} />
+            <GuestMessages t={t} revision={messagesRevision} />
           </FloralSection>
 
           <footer className="site-footer">
