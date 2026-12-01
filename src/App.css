@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap');
-
 :root { --ivory:#f8f5eb; --cream:#fffdf7; --olive:#495a40; --sage:#89977d; --gold:#b49a65; --muted:#807e70; --border:#ded8c6; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
