@@ -1008,11 +1008,12 @@ function App() {
                 <span className="detail-symbol">⌖</span>
                 <h3>{venue || t.soon}</h3><p>{address || t.address}</p>
                 {event.mapsUrl && <a className="primary-button" href={event.mapsUrl} target="_blank" rel="noopener noreferrer">{t.directions}</a>}
-                <div className="dress-color-note" role="note">
-                  <span className="dress-color-swatch" aria-hidden="true" />
-                  <p>{t.dressColorNote}</p>
-                </div>
               </div>
+            </div>
+            <div className="dress-color-note" role="note">
+              <div className="dress-color-divider" aria-hidden="true"><span>♡</span></div>
+              <span className="dress-color-swatch" aria-hidden="true" />
+              <p>{t.dressColorNote}</p>
             </div>
           </FloralSection>
 
